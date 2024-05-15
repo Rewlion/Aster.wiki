@@ -51,7 +51,7 @@ CBuffer member type:
 - uint, uint2, uint3, uint4
 - float4x4
 
-Every initialization expression will be translated to the byte code that will be executed during **Scope activation**.\
+Every initialization expression will be translated to the byte code that will be executed during **Scope activation**.
 
 Right now there are only two init expressions supported:\
 **channel(cppName)** and **extern(cppName)**
@@ -80,7 +80,7 @@ RWTexture2D<float4> uav: register(t0, scope1);
 ```
 
 There are situations when one requies an additional hlsl code to be present before scope's code is generated\
-e.g. a structure declaration before StructuredBuffer.\
+e.g. a structure declaration before StructuredBuffer.
 
 as a workaround Scope supports #hlsl blocks that will be placed before it's code generation.
 
@@ -150,3 +150,26 @@ compile(ps, ps_main);
 ```
 
 Supported shader stages: VS,PS,HS,DS,CS
+
+## C++
+
+C++ side usage is pretty straightforward:\
+set vars, activate scope, activate technique, draw|dispatch.
+
+```
+tfx::set_extern("extVar", float4x4{0});
+tfx::set_channel("channelVar", uint(2));
+gapi::TextureHandle tex = ...;
+tfx::set_extern("someTex", tex);
+
+gapi::CmdEncoder* encoder = ...;
+
+tfx::activate_scope("SomeScope", encoder);
+tfx::activate_technique("SomeTechnique", encoder);
+
+encoder->updateResources();
+encoder->draw(4,1,0,0);
+```
+
+During Scope activation a byte code will be executed which gathers extern,channel params from the blackboards, fills constant buffer and setups a descriptor set.\
+During Technique activation a byte code will be executed to setup pipeline and run Scope's byte code (if scope activation was a part of the Technique description)
