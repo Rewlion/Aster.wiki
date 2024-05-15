@@ -1,6 +1,6 @@
 ## React
 If you’re familiar with QML, ReactJS then it should be quite similar to their ideas.\
-We are using a scripting language to describe UI via declarative syntax as data.\
+We are using a scripting language to describe UI via declarative syntax as data.
 
 One describes UI element tree only once and further on the tree would be changed only as reaction on the events, or more strictly as reaction on
 change of the data it depends on.
