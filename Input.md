@@ -118,3 +118,16 @@ Bindings
   }
 }
 ```
+
+## C++ usage
+```C++
+//somewhere in setup logic
+Input::Manager::enableActionSet("Human", true);
+...
+//processing actions
+int moveLeftId = Input::Manager::getButtonActionId("MoveLeft");
+bool isMovingLeft = Input::Manager::getButtonActionState(moveLeftId);
+
+int rotationId = Input::Manager::getAnalogActionId("CameraRotation");
+float2 delta = Input::Manager::getAnalogActionData(rotationId);
+```
