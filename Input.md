@@ -119,7 +119,7 @@ Bindings
 }
 ```
 
-## C++ usage
+### C++ usage
 ```C++
 //somewhere in setup logic
 Input::Manager::enableActionSet("Human", true);
